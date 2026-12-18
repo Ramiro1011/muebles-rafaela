@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-15T08:15:22.168Z",
+  "fecha": "2026-12-18T16:36:01.719Z",
   "productos": [
     {
       "id": "0P9syNWg0QVLIXWyOP03",
@@ -2783,7 +2783,8 @@
           "hex": "#ffffff"
         }
       ],
-      "precio": 138424
+      "precio": 138424,
+      "mostrarPrecio": true
     },
     {
       "id": "Qbp7VK8l9teGzU9NFxFq",
@@ -8063,6 +8064,13 @@
       "fecha": "2026-07-03T20:57:58.011Z"
     },
     {
+      "id": "4b5dPWk9aDIjieqsfBlu",
+      "tipo": "config_catalogo",
+      "descripcion": "Se habilitaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T01:38:40.419Z"
+    },
+    {
       "id": "4pU4o3nZaR9678VPNLXZ",
       "fecha": "2026-07-28T13:48:58.954Z",
       "descripcion": "Asignó 1 categoría(s) al grupo \"ELECTRODOMESTICOS\"",
@@ -8182,6 +8190,20 @@
       "fecha": "2026-07-05T16:51:42.556Z"
     },
     {
+      "id": "6gC8qvGdWOCw8qWpGn4I",
+      "tipo": "config_catalogo",
+      "descripcion": "Se ocultaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T00:35:09.839Z"
+    },
+    {
+      "id": "6jvCWK5jifdAYQiPT35q",
+      "tipo": "config_catalogo",
+      "descripcion": "Se habilitaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T00:34:51.418Z"
+    },
+    {
       "id": "7EoKAANQTfpN5heiVIe5",
       "tipo": "producto_estado",
       "descripcion": "Activó el producto \"BIBLIOTECA MELAMINA 60CM\"",
@@ -8250,6 +8272,13 @@
       "usuario": "admin",
       "fecha": "2026-07-20T12:38:23.921Z",
       "descripcion": "Creó el producto \"CAMA DE PINO 1 ½ PLAZA ECO (1.00M)\""
+    },
+    {
+      "id": "7t6NO0g6M74vjfKjv8Lq",
+      "tipo": "producto_editado",
+      "descripcion": "Editó el producto \"ALACENA MELAMINA 1.00M CENTRO ESTANT\"",
+      "usuario": "admin",
+      "fecha": "2026-12-17T23:09:46.100Z"
     },
     {
       "id": "7uqOUpIFEQWQxD5yZO8q",
@@ -8749,6 +8778,13 @@
       "fecha": "2026-07-02T18:27:04.649Z"
     },
     {
+      "id": "FSr1qDYTuvWh8JlaiZI6",
+      "tipo": "config_catalogo",
+      "descripcion": "Se ocultaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T01:37:27.462Z"
+    },
+    {
       "id": "G5MJTo3NsbbK53152SnL",
       "tipo": "categoria_editada",
       "descripcion": "Asignó 1 categoría(s) al grupo \"MUEBLES\"",
@@ -8796,6 +8832,13 @@
       "descripcion": "Creó el producto \"COLCHON 2 ½ PLAZAS RESORTE AXIS TOPACIO\"",
       "usuario": "admin",
       "fecha": "2026-07-09T14:20:48.777Z"
+    },
+    {
+      "id": "GnQfL6m2LRU1aQvJ0Ywg",
+      "tipo": "config_catalogo",
+      "descripcion": "Se habilitaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T01:37:19.407Z"
     },
     {
       "id": "Gub2bPicZcguL6QMXI48",
@@ -9603,6 +9646,13 @@
       "fecha": "2026-07-29T21:50:07.300Z"
     },
     {
+      "id": "RfQIZ0S3colkkpvbn7Wd",
+      "tipo": "config_catalogo",
+      "descripcion": "Se ocultaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T01:33:52.326Z"
+    },
+    {
       "id": "RhVNC3P3Sn3eQSUzwSFV",
       "fecha": "2026-07-28T13:31:19.330Z",
       "tipo": "categoria_creada",
@@ -10030,6 +10080,13 @@
       "tipo": "producto_editado"
     },
     {
+      "id": "XSEDommCeb2MOFmE5rDE",
+      "tipo": "config_catalogo",
+      "descripcion": "Se habilitaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T01:33:50.327Z"
+    },
+    {
       "id": "XT8q2JFyxHhRis9HHZV6",
       "fecha": "2026-07-20T12:39:22.044Z",
       "descripcion": "Creó el producto \"CAMA DE PINO 1 ½ PLAZA MAVIC (1.00M)\"",
@@ -10070,6 +10127,13 @@
       "descripcion": "Quitó \"SILLAS\" del grupo \"HELADERAS Y FREEZER\"",
       "usuario": "admin",
       "fecha": "2026-07-06T22:01:11.002Z"
+    },
+    {
+      "id": "YaVcbvGkOBoVYACfcifk",
+      "tipo": "config_catalogo",
+      "descripcion": "Se ocultaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T00:33:12.994Z"
     },
     {
       "id": "Yawlsq5XzihHsEdx2e1V",
@@ -10203,6 +10267,13 @@
       "usuario": "admin",
       "fecha": "2026-07-20T12:39:46.476Z",
       "descripcion": "Editó el producto \"CAMA DE PINO 1 PLAZA ECO (0.80M)\""
+    },
+    {
+      "id": "a221CD1sbccCbicIEMAx",
+      "tipo": "config_catalogo",
+      "descripcion": "Se habilitaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T00:58:01.905Z"
     },
     {
       "id": "aMWJECjIr39TfPtoXpNU",
@@ -10688,6 +10759,13 @@
       "descripcion": "Creó la categoría \"BALANZA\""
     },
     {
+      "id": "go6CGrnfAQv5WvZkW8iG",
+      "tipo": "config_catalogo",
+      "descripcion": "Se ocultaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T00:58:17.306Z"
+    },
+    {
       "id": "gswdL3vduJIIYJMXEruP",
       "tipo": "aumento_masivo",
       "descripcion": "Aumentó 3% el precio de 4 producto(s) de \"HITACHI/TCL\"",
@@ -10784,6 +10862,13 @@
       "tipo": "producto_creado",
       "descripcion": "Creó el producto \"SALAMANDRA ECO PUELO 8500Kca/h ÑUKE\"",
       "fecha": "2026-07-21T13:15:24.021Z"
+    },
+    {
+      "id": "ingf8gc16C6cRZT6YQFR",
+      "tipo": "producto_editado",
+      "descripcion": "Editó el producto \"ALACENA MELAMINA 1.00M CENTRO ESTANT\"",
+      "usuario": "admin",
+      "fecha": "2026-12-17T23:09:55.791Z"
     },
     {
       "id": "iuhwOFTlKdNotyNDfQpI",
@@ -11652,6 +11737,13 @@
       "descripcion": "Creó la categoría \"VENTILADOR\"",
       "fecha": "2026-07-28T13:32:33.173Z",
       "tipo": "categoria_creada"
+    },
+    {
+      "id": "tZNLzXp8MoS8xKDHxubp",
+      "tipo": "config_catalogo",
+      "descripcion": "Se ocultaron los precios de todos los productos.",
+      "usuario": "admin",
+      "fecha": "2026-12-18T01:38:44.279Z"
     },
     {
       "id": "tabq4icGUwDUVkCz0ci1",
