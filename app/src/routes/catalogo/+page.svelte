@@ -376,15 +376,15 @@
             </div>
           </div>
         {/if}
-        {#if productoSel.descuento > 0}
-          <div style="font-size:.82rem;color:var(--text-3);text-decoration:line-through;margin-bottom:.25rem">{pesos(productoSel.precio)}</div>
-          {#if $configCatalogo.mostrarPrecios && productoSel.mostrarPrecio !== false}
+        {#if $configCatalogo.mostrarPrecios && productoSel.mostrarPrecio !== false}
+          {#if productoSel.descuento > 0}
+            <div style="font-size:.82rem;color:var(--text-3);text-decoration:line-through;margin-bottom:.25rem">{pesos(productoSel.precio)}</div>
             <div class="modal-price">{pesos(precioFinal(productoSel))}</div>
+          {:else if productoSel.precio != null}
+            <div class="modal-price">{pesos(productoSel.precio)}</div>
+          {:else}
+            <div class="modal-price consultar">Consultar precio</div>
           {/if}
-        {:else if productoSel.precio != null}
-          <div class="modal-price">{pesos(productoSel.precio)}</div>
-        {:else}
-          <div class="modal-price consultar">Consultar precio</div>
         {/if}
         {#if !$usuario && productoSel.stock != null && productoSel.stock <= 4 && productoSel.stock > 0}
           <p style="font-size:.75rem;color:#f59e0b;font-weight:600;margin-bottom:.75rem">

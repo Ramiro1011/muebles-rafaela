@@ -39,23 +39,34 @@ import {
   // ── Visibilidad global de precios ──────────────────────────
 let cambiandoVisibilidadPrecios = $state(false);
 
+
+
 async function cambiarVisibilidadPrecios(mostrar) {
   if (cambiandoVisibilidadPrecios) return;
   if ($configCatalogo.mostrarPrecios === mostrar) return;
+
+  const confirmado = window.confirm(
+    mostrar
+      ? '¿Estás seguro de que querés volver a mostrar los precios?\n\n' +
+        'Los productos volverán a mostrar sus precios según la configuración individual de cada uno.'
+      : '¿Estás seguro de que querés ocultar todos los precios?\n\n' +
+        'Ningún producto mostrará su precio en el catálogo público, independientemente de su configuración individual.\n\n' +
+        'Las preferencias individuales se conservarán y se recuperarán cuando vuelvas a habilitar los precios.'
+  );
+
+  if (!confirmado) return;
 
   cambiandoVisibilidadPrecios = true;
 
   try {
     const batch = writeBatch(db);
 
-    // Guardar la configuración global.
     batch.set(
       doc(db, 'config', 'catalogo'),
       { mostrarPrecios: mostrar },
       { merge: true }
     );
 
-    // Registrar el cambio en el historial.
     const historialRef = doc(collection(db, 'historial'));
 
     batch.set(historialRef, {
@@ -84,6 +95,8 @@ async function cambiarVisibilidadPrecios(mostrar) {
     cambiandoVisibilidadPrecios = false;
   }
 }
+
+
 
   $effect(() => {
     if (!$usuario) return; // no autenticado todavía: no suscribirse a nada
