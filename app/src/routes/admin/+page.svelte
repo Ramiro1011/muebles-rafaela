@@ -17,6 +17,7 @@
 
   // ── Pestañas ────────────────────────────────────────────────
   let tab = $state('productos');  // 'productos' | 'categorias' | 'proveedores' | 'historial' | 'landing' | 'nosotros' | 'contacto'
+  let actualizandoVisibilidadMasiva = $state(false);
 
   // ── Historial de cambios ────────────────────────────────────
   let historial         = $state([]);
@@ -109,6 +110,7 @@
   let formNuevo      = $state(false);
   let formDestacado  = $state(false);
   let formActivo     = $state(true);
+  let formMostrarPrecio = $state(true);
   let formColores    = $state([]);
   let nuevoColorHex  = $state('#888888');
   let nuevoColorNombre = $state('');
@@ -126,6 +128,7 @@
     formPrecioAnt = ''; formDescuento = ''; formStock = '';
     formCategorias = []; formMaterial = ''; formProveedor = ''; formImagenUrl = ''; formGaleria = [];
     formNuevo = false; formDestacado = false; formActivo = true;
+    formMostrarPrecio = true;
     formColores = []; nuevoColorHex = '#888888'; nuevoColorNombre = '';
     mostrarForm = true;
     tab = 'productos';
@@ -147,6 +150,7 @@
     formNuevo     = p.nuevo || false;
     formDestacado = p.destacado || false;
     formActivo    = p.activo !== false;
+    formMostrarPrecio = p.mostrarPrecio !== false;
     formColores   = p.colores ? [...p.colores] : [];
     nuevoColorHex = '#888888'; nuevoColorNombre = '';
     mostrarForm   = true;
@@ -173,6 +177,7 @@
         nuevo:          formNuevo,
         destacado:      formDestacado,
         activo:         formActivo,
+        mostrarPrecio:  formMostrarPrecio,
         colores:        formColores,
       };
       if (editId) {
@@ -932,6 +937,12 @@
                 <span>Producto activo (visible en catálogo)</span>
               </label>
             </div>
+            <div class="form-field">
+              <label class="filter-check" style="margin-top:.25rem">
+                <input type="checkbox" bind:checked={formMostrarPrecio} />
+                <span>Mostrar precio en el catálogo público</span>
+              </label>
+            </div>
             <div class="form-field full">
               <label class="form-label">Colores disponibles</label>
               <div class="color-picker-row">
@@ -1022,9 +1033,17 @@
                   <td>{getCats(p).join(', ') || '—'}</td>
                   <td>{p.proveedor || '—'}</td>
                   <td>
-                    {#if p.descuento > 0}
-                      <span style="text-decoration:line-through;font-size:.75rem;color:var(--text-3)">{pesos(p.precio)}</span>
-                      <span style="color:var(--naranja);font-weight:700;margin-left:.3rem">{pesos(Math.round(p.precio * (1 - p.descuento / 100)))} (-{p.descuento}%)</span>
+                    {#if p.mostrarPrecio === false}
+                      <span style="color:#f59e0b;font-size:.75rem;font-weight:600">
+                        Precio oculto
+                      </span>
+                    {:else if p.descuento > 0}
+                      <span style="text-decoration:line-through;font-size:.75rem;color:var(--text-3)">
+                        {pesos(p.precio)}
+                      </span>
+                      <span style="color:var(--naranja);font-weight:700;margin-left:.3rem">
+                        {pesos(Math.round(p.precio * (1 - p.descuento / 100)))} (-{p.descuento}%)
+                      </span>
                     {:else}
                       {p.precio != null ? pesos(p.precio) : '—'}
                     {/if}

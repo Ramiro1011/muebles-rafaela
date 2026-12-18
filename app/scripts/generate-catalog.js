@@ -28,7 +28,12 @@ function catalogoVacio() {
     generadoEn: new Date().toISOString(),
     productos: [],
     categorias: [],
-    config: { landing: {}, nosotros: {}, contacto: {} },
+    config: {
+      catalogo: { mostrarPrecios: true },
+      landing: {},
+      nosotros: {},
+      contacto: {},
+    },
   };
 }
 
@@ -73,19 +78,26 @@ async function leerConfig(id) {
 }
 
 async function main() {
-  const [productos, categorias, landing, nosotros, contacto] = await Promise.all([
+  const [productos, categorias, catalogoConfig, landing, nosotros, contacto] = await Promise.all([
     leerColeccionOrdenada('productos'),
     leerColeccionOrdenada('categorias'),
+    leerConfig('catalogo'),
     leerConfig('landing'),
     leerConfig('nosotros'),
     leerConfig('contacto'),
   ]);
-
   const catalogo = {
     generadoEn: new Date().toISOString(),
     productos,
     categorias,
-    config: { landing, nosotros, contacto },
+    config: {
+    catalogo: {
+      mostrarPrecios: catalogoConfig.mostrarPrecios !== false,
+        },
+        landing,
+        nosotros,
+        contacto,
+      },
   };
 
   escribir(catalogo);

@@ -7,7 +7,7 @@
     filtroCategorias, textoBusqueda, filtroMaterial,
     precioMin, precioMax, soloDestacados,
     ordenamiento, productosFiltrados, productos, precioFinal,
-    configContacto
+    configContacto, configCatalogo
   } from '$lib/stores.js';
   const POR_PAG    = 24;
   const VISTOS_KEY = 'mr_vistos';
@@ -271,19 +271,21 @@
             <div class="card-body">
               <div class="card-title-row">
                 <div class="card-name">{p.nombre}</div>
-                <div class="card-price-col">
-                  {#if p.descuento > 0}
-                    <div class="card-price-original">{pesos(p.precio)}</div>
-                    <div class="card-price">{pesos(precioFinal(p))}</div>
-                  {:else if p.precioAnterior}
-                    <div class="card-price-original">{pesos(p.precioAnterior)}</div>
-                    <div class="card-price">{pesos(p.precio)}</div>
-                  {:else if p.precio != null}
-                    <div class="card-price">{pesos(p.precio)}</div>
-                  {:else}
-                    <div class="card-price consultar">Consultar</div>
-                  {/if}
-                </div>
+                {#if $configCatalogo.mostrarPrecios && p.mostrarPrecio !== false}
+                  <div class="card-price-col">
+                    {#if p.descuento > 0}
+                      <div class="card-price-original">{pesos(p.precio)}</div>
+                      <div class="card-price">{pesos(precioFinal(p))}</div>
+                    {:else if p.precioAnterior}
+                      <div class="card-price-original">{pesos(p.precioAnterior)}</div>
+                      <div class="card-price">{pesos(p.precio)}</div>
+                    {:else if p.precio != null}
+                      <div class="card-price">{pesos(p.precio)}</div>
+                    {:else}
+                      <div class="card-price consultar">Consultar</div>
+                    {/if}
+                  </div>
+                {/if}
               </div>
               {#if p.descripcion}<div class="card-desc">{p.descripcion}</div>{/if}
               {#if p.colores?.length > 0}

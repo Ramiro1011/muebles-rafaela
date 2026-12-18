@@ -4,6 +4,9 @@ import { writable, derived } from 'svelte/store';
 export const productos   = writable([]);
 export const categorias  = writable([]);
 export const proveedores = writable([]);
+export const configCatalogo = writable({
+  mostrarPrecios: true,
+});
 
 // Fecha (ISO) en la que se generó el catalogo.json que está sirviendo la
 // vista pública ahora mismo — usado para saber si hay cambios sin publicar.
