@@ -1,6 +1,6 @@
 <script>
   import { db, subirImagenCloudinary } from '$lib/firebase.js';
-  import { productos, categorias, categoriasTree, conteoCategoria, proveedores, toast, configLanding, configNosotros, configContacto } from '$lib/stores.js';
+  import { productos, categorias, configCatalogo, categoriasTree, conteoCategoria, proveedores, toast, configLanding, configNosotros, configContacto } from '$lib/stores.js';
   import {
     collection, addDoc, updateDoc, deleteDoc, doc, setDoc, writeBatch,
     getDocs, query, orderBy, limit, arrayUnion, arrayRemove
@@ -939,8 +939,18 @@
             </div>
             <div class="form-field">
               <label class="filter-check" style="margin-top:.25rem">
-                <input type="checkbox" bind:checked={formMostrarPrecio} />
-                <span>Mostrar precio en el catálogo público</span>
+                <input
+                  type="checkbox"
+                  checked={$configCatalogo.mostrarPrecios && formMostrarPrecio}
+                  disabled={!$configCatalogo.mostrarPrecios}
+                  onchange={e => formMostrarPrecio = e.currentTarget.checked}
+                />
+                <span>
+                  Mostrar precio en el catálogo público
+                  {#if !$configCatalogo.mostrarPrecios}
+                    (deshabilitado globalmente)
+                  {/if}
+                </span>
               </label>
             </div>
             <div class="form-field full">

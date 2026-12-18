@@ -378,7 +378,9 @@
         {/if}
         {#if productoSel.descuento > 0}
           <div style="font-size:.82rem;color:var(--text-3);text-decoration:line-through;margin-bottom:.25rem">{pesos(productoSel.precio)}</div>
-          <div class="modal-price">{pesos(precioFinal(productoSel))}</div>
+          {#if $configCatalogo.mostrarPrecios && productoSel.mostrarPrecio !== false}
+            <div class="modal-price">{pesos(precioFinal(productoSel))}</div>
+          {/if}
         {:else if productoSel.precio != null}
           <div class="modal-price">{pesos(productoSel.precio)}</div>
         {:else}
